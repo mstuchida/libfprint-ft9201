@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-03",
+  "architecture": "amd64",
+  "builds": {
+    "build-debug": {
+      "tests": 214,
+      "results": {
+        "OK": 214
+      },
+      "build_options": {
+        "buildtype": "debug",
+        "b_lundef": true,
+        "b_sanitize": [],
+        "drivers": "all",
+        "tod": true
+      },
+      "testlog_sha256": "aa380f1c687db3dc4c58a0a9db7dddc656a0405d66a5478042687c4a08fec55b",
+      "build_log_sha256": "3a9865862f283a57c64f49fafd5a7949c51c15053d4d2eb6eac776b0393d25ec",
+      "compiler_warning_count": 0,
+      "driver_compiler_warning_count": 0
+    },
+    "build-release": {
+      "tests": 214,
+      "results": {
+        "OK": 214
+      },
+      "build_options": {
+        "buildtype": "release",
+        "b_sanitize": [],
+        "b_lundef": true,
+        "drivers": "all",
+        "tod": true
+      },
+      "testlog_sha256": "f2e0cc87632d4c17086c31116991c0534c9f245dbd7ec71cd896de214cca1b9a",
+      "build_log_sha256": "8c2d7c85ba041fd897ff17bdeb5455f8df72ac0c127648240ef888cea61c8550",
+      "compiler_warning_count": 0,
+      "driver_compiler_warning_count": 0
+    },
+    "build-sanitized": {
+      "tests": 214,
+      "results": {
+        "OK": 214
+      },
+      "build_options": {
+        "buildtype": "debug",
+        "b_sanitize": [
+          "address",
+          "undefined"
+        ],
+        "b_lundef": false,
+        "drivers": "all",
+        "tod": true
+      },
+      "testlog_sha256": "1bdf623b75bc568a0185fe9b544d7b0cfacf225064124898da4567ed83aba052",
+      "build_log_sha256": "4f981c65ed356b9b70e71a35777110b0125311474201b131b0e310fa4c087764",
+      "compiler_warning_count": 0,
+      "driver_compiler_warning_count": 0
+    }
+  },
+  "synthetic-debug": {
+    "passed_test_functions": 3,
+    "threshold_cases_completed": 12,
+    "log_sha256": "336ca09596e3edcc6f885b07d583eceef112262049f33e8c663464a71a42f006",
+    "sanitizer_error_found": false
+  },
+  "synthetic-sanitized": {
+    "passed_test_functions": 3,
+    "threshold_cases_completed": 12,
+    "log_sha256": "fa805239cad075ac1aafd57cbec69d59d4178dc322c21fc5535c3648e22681e5",
+    "sanitizer_error_found": false
+  },
+  "environment": [
+    "debhelper 13.31ubuntu1",
+    "dpkg-dev 1.23.7ubuntu1",
+    "gcc 4:15.2.0-5ubuntu1",
+    "libc6-dev:amd64 2.43-2ubuntu2.7",
+    "libglib2.0-dev:amd64 2.88.0-1ubuntu0.1",
+    "libgudev-1.0-dev:amd64 1:238-7build1",
+    "libgusb-dev 0.4.9-7",
+    "libpixman-1-dev:amd64 0.46.4-1",
+    "libssl-dev:amd64 3.5.5-1ubuntu3.7",
+    "meson 1.10.1-1ubuntu2",
+    "ninja-build 1.13.2-1",
+    "umockdev 0.19.7-1"
+  ],
+  "scope": "Historical local ft9201.5 implementation before comment-only notices; not a new fork-branch or hardware test."
+}

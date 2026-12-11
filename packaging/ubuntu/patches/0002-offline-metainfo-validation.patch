@@ -1,0 +1,11 @@
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -365,7 +365,7 @@
+ if appstreamcli.found()
+     test('metainfo-validate',
+         appstreamcli,
+-        args: ['validate', metainfo_generator],
++        args: ['validate', '--no-net', metainfo_generator],
+         depends: metainfo_generator,
+         suite: ['data', 'no-valgrind'],
+     )

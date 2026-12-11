@@ -1,0 +1,60 @@
+--- a/meson.build
++++ b/meson.build
+@@ -135,6 +135,7 @@
+     'egismoc',
+     'egis_etu905',
+     'vcom5s',
++    'focaltech_ft9201',
+     'synaptics',
+     'elan',
+     'elanmoc',
+@@ -180,6 +181,7 @@
+     'upektc_img',
+     'upekts',
+     'vcom5s',
++    'focaltech_ft9201',
+     'vfs101',
+     'vfs7552',
+ ]
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -103,6 +103,7 @@
+     'aes3500': files('drivers/aes3500.c'),
+     'aes4000': files('drivers/aes4000.c'),
+     'vcom5s': files('drivers/vcom5s.c'),
++    'focaltech_ft9201': files('drivers/focaltech_ft9201.c'),
+     'vfs101': files('drivers/vfs101.c'),
+     'vfs301': files(
+         'drivers/vfs301.c',
+--- a/libfprint/fprint-list-udev-hwdb.c
++++ b/libfprint/fprint-list-udev-hwdb.c
+@@ -160,7 +160,6 @@
+   { .vid = 0x27c6, .pid = 0x6382 },
+   { .vid = 0x2808, .pid = 0x9338 },
+   { .vid = 0x2808, .pid = 0x9348 },
+-  { .vid = 0x2808, .pid = 0x93a9 },
+   { .vid = 0x2808, .pid = 0xa658 },
+   { .vid = 0x2808, .pid = 0xc652 },
+   { .vid = 0x2808, .pid = 0xa553 },
+--- a/data/autosuspend.hwdb
++++ b/data/autosuspend.hwdb
+@@ -179,6 +179,11 @@
+ 
+ # Supported by libfprint driver etes603
+ usb:v1C7Ap0603*
++ ID_AUTOSUSPEND=1
++ ID_PERSIST=0
++
++# Supported by libfprint driver focaltech_ft9201
++usb:v2808p93A9*
+  ID_AUTOSUSPEND=1
+  ID_PERSIST=0
+ 
+@@ -488,7 +493,6 @@
+ usb:v27C6p6382*
+ usb:v2808p9338*
+ usb:v2808p9348*
+-usb:v2808p93A9*
+ usb:v2808pA658*
+ usb:v2808pC652*
+ usb:v2808pA553*

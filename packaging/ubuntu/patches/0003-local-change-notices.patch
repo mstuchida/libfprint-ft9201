@@ -1,0 +1,28 @@
+--- a/meson.build
++++ b/meson.build
+@@ -1,3 +1,4 @@
++# Local FT9201 Ubuntu port changes: 2026-12-01; notice added 2026-12-03.
+ project('libfprint', [ 'c', 'cpp' ],
+     version: '1.95.1+tod1',
+     license: 'LGPLv2.1+',
+--- a/libfprint/meson.build
++++ b/libfprint/meson.build
+@@ -1,3 +1,4 @@
++# Local FT9201 Ubuntu port changes: 2026-12-01; notice added 2026-12-03.
+ spi_sources = []
+ spi_headers = []
+ 
+--- a/libfprint/fprint-list-udev-hwdb.c
++++ b/libfprint/fprint-list-udev-hwdb.c
+@@ -1,3 +1,4 @@
++/* Local FT9201 Ubuntu port changes: 2026-12-01; notice added 2026-12-03. */
+ /*
+  * Copyright (C) 2009 Red Hat <mjg@redhat.com>
+  * Copyright (C) 2008 Bastien Nocera <hadess@hadess.net>
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -1,3 +1,4 @@
++# Local FT9201 Ubuntu port changes: 2026-12-01; notice added 2026-12-03.
+ envs = environment()
+ # Enable debug messages and abort on warnings
+ envs.set('G_DEBUG', 'fatal-warnings')

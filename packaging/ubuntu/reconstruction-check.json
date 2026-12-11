@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "upstream_commit": "858c9473a3040ebd0e1cdddf0cd35aa3c45d656a",
+  "ubuntu_quilt_patches": 19,
+  "fork_ubuntu_patches": 3,
+  "zero_fuzz": true,
+  "reconstructed_source_files": 488,
+  "all_files_byte_identical_to_prepared_source": false,
+  "intentional_differences_from_previous_prepared_source": [
+    "debian/rules"
+  ],
+  "debian_rules_unmodified_from_Ubuntu": true,
+  "runtime_and_test_sources_unchanged": true,
+  "M1_validated_driver_and_test_helpers_unchanged": true,
+  "original_readme_body_preserved": true,
+  "new_build_or_hardware_test": false,
+  "verification_scope": "Local patch replay after removing DEB-only build steps. Runtime, Meson and test source bytes are unchanged; only unused debian/rules customization is removed.",
+  "readme_preservation_scope": "README body is byte-identical to upstream 858c947; only the five-line SEKC introduction is added."
+}

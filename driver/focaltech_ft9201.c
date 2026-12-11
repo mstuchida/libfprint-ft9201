@@ -67,6 +67,8 @@ struct _FpiDeviceFocaltechFt9201
   guint16 chip_id;
   guint8  sensor_width;
   guint8  sensor_height;
+  guint8  image_width;
+  guint8  image_height;
   guint8  sensor_type;          /* from the SFR 0x00f3, 0xff = not read */
 
   /* Scratch space holding the response of the last register read. Only
@@ -759,6 +761,33 @@ activate_run_state (FpiSsm *ssm, FpDevice *dev)
 
     case ACTIVATE_STORE_DIM_HEIGHT:
       self->sensor_height = self->reg_buf[0];
+
+      self->image_width = self->sensor_width;
+      self->image_height = self->sensor_height;
+
+      /*
+       * Experimental SEKC SFSD-01 layout change, 2026-12-01 (notice: 2026-12-03).
+       * Keep the original USB transfer geometry.
+       *
+       * The first 5120 bytes form a 64x80 image on this unit.
+       * A warm start does not read the SFR sensor type.
+       *
+       * This is not a general FT9201 hardware identification rule.
+       */
+      if (self->chip_id == 0x95a8 &&
+          self->sensor_width == 96 &&
+          self->sensor_height == 96 &&
+          (self->sensor_type == 14 ||
+           self->sensor_type == FT9201_SENSOR_TYPE_UNKNOWN))
+        {
+          self->image_width = 64;
+          self->image_height = 80;
+        }
+
+      fp_dbg ("FT9201 image layout: sensor=%ux%u effective=%ux%u type=%u",
+              self->sensor_width, self->sensor_height,
+              self->image_width, self->image_height,
+              self->sensor_type);
       fp_dbg ("FT9201 sensor dimensions: %ux%u, chip ID 0x%04x, type %u",
               self->sensor_width, self->sensor_height, self->chip_id,
               self->sensor_type);
@@ -1894,8 +1923,9 @@ ft9201_frame_read_cb (FpiUsbTransfer *transfer, FpDevice *dev,
                       gpointer user_data, GError *error)
 {
   FpiDeviceFocaltechFt9201 *self = FPI_DEVICE_FOCALTECH_FT9201 (dev);
-  gsize img_size = (gsize) self->sensor_width * self->sensor_height;
-  gsize expected = img_size + FT9201_IMG_HEADER_SIZE;
+  gsize img_size = (gsize) self->image_width * self->image_height;
+  gsize expected = (gsize) self->sensor_width * self->sensor_height +
+                   FT9201_IMG_HEADER_SIZE;
 
   if (error)
     {
@@ -2129,7 +2159,7 @@ capture_run_state (FpiSsm *ssm, FpDevice *dev)
 
       if (self->action == FPI_DEVICE_ACTION_ENROLL)
         {
-          gsize img_size = (gsize) self->sensor_width * self->sensor_height;
+          gsize img_size = (gsize) self->image_width * self->image_height;
 
           g_ptr_array_add (self->enroll_frames,
                            g_bytes_new (self->frame, img_size));
@@ -2269,12 +2299,12 @@ capture_ssm_done (FpiSsm *ssm, FpDevice *dev, GError *error)
         fpi_print_set_device_stored (print, FALSE);
         g_object_set (print, "fpi-data",
                       ft9201_template_pack (self->enroll_frames,
-                                            self->sensor_width,
-                                            self->sensor_height),
+                                            self->image_width,
+                                            self->image_height),
                       NULL);
         fp_dbg ("FT9201 enrolled %u frames of %ux%u",
-                self->enroll_frames->len, self->sensor_width,
-                self->sensor_height);
+                self->enroll_frames->len, self->image_width,
+                self->image_height);
         ft9201_reset_task (self);
         fpi_device_enroll_complete (dev, g_object_ref (print), NULL);
         break;
@@ -2296,16 +2326,16 @@ capture_ssm_done (FpiSsm *ssm, FpDevice *dev, GError *error)
             fpi_device_verify_complete (dev, g_steal_pointer (&local));
             return;
           }
-        if (w != self->sensor_width || h != self->sensor_height)
+        if (w != self->image_width || h != self->image_height)
           {
             ft9201_reset_task (self);
             fpi_device_verify_complete (dev,
                                         fpi_device_error_new_msg (FP_DEVICE_ERROR_DATA_INVALID,
                                                                   "print was enrolled at %ux%u but the sensor "
-                                                                  "now reports %ux%u -- the firmware revision "
+                                                                  "now uses %ux%u -- the image layout "
                                                                   "changed, so it has to be re-enrolled",
-                                                                  w, h, self->sensor_width,
-                                                                  self->sensor_height));
+                                                                  w, h, self->image_width,
+                                                                  self->image_height));
             return;
           }
 
@@ -2337,8 +2367,8 @@ capture_ssm_done (FpiSsm *ssm, FpDevice *dev, GError *error)
             gfloat score;
 
             frames = ft9201_template_unpack (candidate, &w, &h, NULL);
-            if (frames == NULL || w != self->sensor_width ||
-                h != self->sensor_height)
+            if (frames == NULL || w != self->image_width ||
+                h != self->image_height)
               continue;
 
             score = ft9201_match_template (frames, self->frame, w, h);
@@ -2370,10 +2400,10 @@ capture_ssm_done (FpiSsm *ssm, FpDevice *dev, GError *error)
 
     case FPI_DEVICE_ACTION_CAPTURE:
       {
-        FpImage *img = fp_image_new (self->sensor_width, self->sensor_height);
+        FpImage *img = fp_image_new (self->image_width, self->image_height);
 
         memcpy (img->data, self->frame,
-                (gsize) self->sensor_width * self->sensor_height);
+                (gsize) self->image_width * self->image_height);
         img->ppmm = FT9201_PPMM;
         ft9201_reset_task (self);
         fpi_device_capture_complete (dev, img, NULL);

@@ -1,3 +1,8 @@
+> **SEKC SFSD-01 support (experimental).** The unmodified driver did not work on
+> the tested SEKC SFSD-01. This branch adds the changes used on that unit with
+> Ubuntu 26.04.1 amd64, including a 64×80 effective image layout. See the
+> [SEKC notes and Ubuntu build steps](docs/SEKC_SFSD_01.md). Keep password authentication enabled.
+
 # FocalTech FT9201 (2808:93a9) driver for libfprint
 
 An open source `libfprint` driver for the FocalTech FT9201 USB fingerprint
